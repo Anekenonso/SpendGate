@@ -34,20 +34,21 @@ The agent suggests. It never approves its own payment.
 
 ## Status — read this first
 
-This is a **prototype**. It runs offline with a **mock simulator** and a
-**mock ledger**: no network, no devnet, no real money, no keys. Every
-decision records its simulation source (`mock-simulator`), so nobody can
-mistake a mock for the chain.
+This is a **prototype**. Default runs offline with a **mock simulator**
+and **mock ledger**. A **devnet RPC adapter** (`DevnetSimulator`) now
+exists: `simulateTransaction` + pre/post balance diffing, no signing,
+no submission, no keys, no real money. Every decision records its
+simulation source (`mock-simulator` or `devnet-rpc-simulation`), so
+nobody can mistake a mock for the chain.
 
 What is real here: the policy engine, the fail-closed rules, the
 approval queue, the stop button, the decision log, and 15 tests proving
 the refusals leave balances unchanged.
 
-What is not built yet: the devnet RPC simulation adapter
-(`simulateTransaction` + pre/post balance diffing), instruction decoding
-for real programs, session-key scoping, and signing/submission. The
-`Simulator` interface is the seam where the real adapter plugs in — the
-guard does not care which simulator it talks to.
+What is not built yet: instruction decoding for real programs,
+session-key scoping, SPL token-balance diffing in the devnet adapter,
+and signing/submission. See SECURITY.md for the threat model and
+CHANGELOG.md for releases. Example: `npm run example`.
 
 ## Why not just use allowances?
 
@@ -79,7 +80,7 @@ Requires Node.js >= 22.6 (uses native TypeScript support; zero
 dependencies, nothing to install).
 
 ```bash
-npm test       # 15 tests: overspend, wrong recipient, split, lookalike, ...
+npm test       # 19 tests: overspend, wrong recipient, split, lookalike, devnet adapter, ...
 npm run demo   # honest payment + four attacks, balances printed
 ```
 

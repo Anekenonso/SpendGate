@@ -1,1 +1,15 @@
-{"description":"Open-source policy layer between an AI agent and its Solana wallet. The agent proposes; fixed rules decide.","engines":{"node":">=22.6"},"license":"MIT","name":"spendgate","scripts":{"demo":"node demo/demo.ts","test":"node --test \"test/**/*.test.ts\""},"type":"module","version":"0.1.0"}
+{
+  "description": "Open-source policy layer between an AI agent and its Solana wallet. The agent proposes; fixed rules decide.",
+  "engines": {
+    "node": ">=22.6"
+  },
+  "license": "MIT",
+  "name": "spendgate",
+  "scripts": {
+    "demo": "node demo/demo.ts",
+    "test": "node --test \"test/**/*.test.ts\"",
+    "example": "node examples/refund-agent/agent.ts"
+  },
+  "type": "module",
+  "version": "0.1.0"
+}
