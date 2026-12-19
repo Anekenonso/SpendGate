@@ -30,6 +30,10 @@ export interface ProposedTransaction {
   /** What the agent *claims* this transaction does. Never trusted. */
   agentDescription: string;
   instructions: Instruction[];
+  /** Base64 serialized transaction, required by DevnetSimulator. */
+  serializedTransaction?: string;
+  /** Accounts whose balances simulation should diff. */
+  accountKeys?: string[];
 }
 
 /** One actual balance movement, as read from simulation — not from the agent. */
