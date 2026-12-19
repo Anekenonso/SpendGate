@@ -42,8 +42,9 @@ simulation source (`mock-simulator` or `devnet-rpc-simulation`), so
 nobody can mistake a mock for the chain.
 
 What is real here: the policy engine, the fail-closed rules, the
-approval queue, the stop button, the decision log, and 15 tests proving
-the refusals leave balances unchanged.
+approval queue, the stop button, the decision log, and 19 tests proving
+the refusals leave balances unchanged. CI runs the tests, demo, and
+example on every push.
 
 What is not built yet: instruction decoding for real programs,
 session-key scoping, SPL token-balance diffing in the devnet adapter,
@@ -99,7 +100,7 @@ const guard = new SpendGate(
     approvedMints: [],
     humanApprovalAbove: 500_000,
   },
-  new MockSimulator(), // prototype only — swap for a devnet RPC adapter
+  new MockSimulator(), // offline default — or DevnetSimulator for devnet RPC simulation
   { "AgentWallet...": 10_000_000 },
 );
 
@@ -127,8 +128,10 @@ money does not move. That is the whole design.
 
 ## Honest limits
 
-- This prototype proves the policy layer, not chain integration. The
-  devnet simulation adapter is the next milestone.
+- This prototype proves the policy layer and devnet simulation, not
+  full chain integration. Signing/submission, instruction decoding for
+  real programs, session-key scoping, and SPL token-balance diffing in
+  the devnet adapter are not built yet.
 - A guard can only police a signer it controls. If the agent holds an
   unrestricted key elsewhere, no policy layer saves you.
 - Rules bound what an agent *can* pay. They cannot prove a payment
